@@ -288,13 +288,25 @@ h1 {
 }
 
 .youtube {
-    display: flex;
+  display: flex;
   flex-direction: column;
+
   width: 100%;
   height: auto;
+
   margin: 0 0 65px;
   gap: 1.5625vw;
+}
 
+.youtube iframe {
+  display: block;
+
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+
+  flex-shrink: 0;
+  border: none;
 }
 /* 메인 페이지 Header */
 
