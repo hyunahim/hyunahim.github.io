@@ -39,12 +39,28 @@ html, body {
 .category {
   grid-column: 1;
   justify-self: end;
+  align-self: start;
+
   width: 25vw;
+  height: fit-content;
+
   padding-top: 78px;
   text-align: left;
   font-size: var(--body-size);
   line-height: 1.25;
+
   transform: translateX(8.0833vw);
+
+  /* 투명한 영역의 클릭 간섭 방지 */
+  pointer-events: none;
+}
+
+/* 실제 카테고리 링크는 클릭 가능 */
+.category a {
+  pointer-events: auto;
+  color: var(--text);
+  text-decoration: none;
+  transition: color .18s ease;
 }
 
 .category__title {
@@ -150,12 +166,29 @@ h1 {
 /* Staircase navigation: each item starts further to the right. */
 .category__links { align-items: flex-start; }
 .category__links a { display: block; white-space: nowrap; }
-.category__links a:nth-child(1) { margin-left: calc(var(--step) * 1.6); }
-.category__links a:nth-child(2) { margin-left: calc(var(--step) * 2.6); }
-.category__links a:nth-child(3) { margin-left: calc(var(--step) * 3.6); }
-.category__links a:nth-child(4) { margin-left: calc(var(--step) * 4.6); }
-.category__links a:nth-child(5) { margin-left: calc(var(--step) * 5.6); }
-.category__links a:nth-child(6) { margin-left: calc(var(--step) * 6.6); }
+.category__links a:nth-of-type(1) {
+  margin-left: calc(var(--step) * 1.6);
+}
+
+.category__links a:nth-of-type(2) {
+  margin-left: calc(var(--step) * 2.6);
+}
+
+.category__links a:nth-of-type(3) {
+  margin-left: calc(var(--step) * 3.6);
+}
+
+.category__links a:nth-of-type(4) {
+  margin-left: calc(var(--step) * 4.6);
+}
+
+.category__links a:nth-of-type(5) {
+  margin-left: calc(var(--step) * 5.6);
+}
+
+.category__links a:nth-of-type(6) {
+  margin-left: calc(var(--step) * 6.6);
+}
 
 /* ==================================
    Category — Current Page Indicator
@@ -165,21 +198,7 @@ h1 {
   position: relative;
 }
 
-/* 현재 페이지의 파란색 사각형 */
-.category__links a[aria-current="page"]::before {
-  content: "";
-  position: absolute;
 
-  width: 0.75em;
-  height: 0.75em;
-
-  left: -1.2em;
-  top: 50%;
-
-  transform: translateY(-50%);
-
-  background-color: var(--blue);
-}
 
 /* 현재 페이지의 텍스트 색상 유지 */
 .category__links a[aria-current="page"] {
@@ -190,4 +209,92 @@ h1 {
 .category__title a {
   color: var(--blue);
   text-decoration: none;
+}
+/* Category Animation */
+
+.category__links {
+  position: relative;
+}
+
+.category-indicator {
+  position: absolute;
+
+  width: 0.75em;
+  height: 0.75em;
+
+  top: 0;
+  left: 0;
+
+  background-color: var(--blue);
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition:
+    transform 400ms ease-in-out,
+    opacity 200ms ease;
+}
+
+.contact a {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* 기존 사각형 표시 제거 */
+
+.category__links a[aria-current="page"]::before {
+  display: none;
+}
+
+.category__links a[aria-current="page"] {
+  color: var(--text);
+}
+.gallery {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: auto;
+  margin: 0 0 65px;
+  gap: 1.5625vw;
+}
+
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.video {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: auto;
+  margin: 0 0 65px;
+  gap: 1.5625vw;
+}
+/* 메인 페이지 Header */
+
+.home-page {
+  position: relative;
+  top: 0;
+  left: 0;
+}
+
+/* 카테고리 페이지 Header */
+
+.intro {
+  position: relative;
+  top: -80px;
+  left: 0;
+}
+/* 메인 페이지 기존 위치 유지 */
+
+.content:has(> .home-page) {
+  padding-top: 158px;
+}
+
+/* 카테고리 페이지 본문 시작 위치 */
+
+.content:has(> .intro) {
+  padding-top: 120px;
 }
