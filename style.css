@@ -316,21 +316,503 @@ h1 {
   left: 0;
 }
 
-/* 카테고리 페이지 Header */
 
-.intro {
-  position: relative;
-  top: -80px;
-  left: 0;
-}
 /* 메인 페이지 기존 위치 유지 */
 
 .content:has(> .home-page) {
   padding-top: 158px;
 }
 
-/* 카테고리 페이지 본문 시작 위치 */
+/* ==================================
+   Category — Expanded Layout
+================================== */
 
-.content:has(> .intro) {
-  padding-top: 120px;
+:root {
+  --expanded-width: 52.5vw;
+  --expanded-gap: 1.666667vw;
+  --rail-width: 5.4vw;
+
+  --logo-left: 12.25vw;
+  --logo-bottom: 5vh;
+
+  --layout-duration: 700ms;
+  --layout-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* ==================================
+   Category Grid
+================================== */
+
+.category-page .page {
+  grid-template-columns:
+    33.333333vw
+    calc(var(--expanded-width) + var(--expanded-gap))
+    minmax(0, 1fr);
+
+  column-gap: 0;
+  justify-content: start;
+}
+
+
+/* 카테고리 메뉴 위치 */
+
+.category-page .category {
+  justify-self: start;
+
+  margin-left: var(--logo-left);
+  margin-right: 0;
+
+  transform: none;
+}
+
+
+/* 본문 이미지 영역 */
+
+.category-page .content {
+  width: var(--expanded-width);
+  min-width: 0;
+
+  padding-top: 4vw;
+  padding-bottom: 80px;
+}
+
+
+/* 이미지 및 영상 */
+
+.category-page .gallery,
+.category-page .video,
+.category-page .youtube {
+  width: 100%;
+  height: auto;
+}
+
+.category-page .gallery img,
+.category-page .video video {
+  display: block;
+
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+
+/* ==================================
+   Fixed Heavenlynagi Logo
+================================== */
+
+.category-page .intro {
+  position: fixed;
+
+  top: auto;
+  right: auto;
+  left: var(--logo-left);
+  bottom: var(--logo-bottom);
+
+  width: fit-content;
+  height: auto;
+
+  margin: 0;
+  padding: 0;
+
+  z-index: 100;
+}
+
+.category-page .intro h1 {
+  margin: 0;
+
+  color: #a1a1a1;
+
+  font-size: clamp(16px, 2.3vw, 44px);
+  font-weight: 700;
+  letter-spacing: -1.3px;
+  line-height: 1.1;
+}
+
+.category-page .intro h1 a {
+  display: block;
+
+  color: #a1a1a1;
+  text-decoration: none;
+
+  transition: color 200ms ease;
+}
+
+.category-page .intro h1 a:hover {
+  color: var(--blue);
+}
+
+
+/* ==================================
+   Blue Rail
+================================== */
+
+.category-page .blue-rail {
+  position: relative;
+
+  width: var(--rail-width);
+
+  justify-self: start;
+  align-self: stretch;
+
+  z-index: 2;
+}
+
+.category-page .copyright {
+  position: relative;
+  z-index: 3;
+}
+
+
+/* ==================================
+   Content Expansion Animation
+================================== */
+
+.layout-enter .category-page .content {
+  animation:
+    contentExpand
+    var(--layout-duration)
+    var(--layout-ease)
+    both;
+}
+
+@keyframes contentExpand {
+  from {
+    width: 33.333333vw;
+  }
+
+  to {
+    width: var(--expanded-width);
+  }
+}
+
+
+/* ==================================
+   Blue Rail Animation
+================================== */
+
+.layout-enter .category-page .blue-rail {
+  animation:
+    railMove
+    var(--layout-duration)
+    var(--layout-ease)
+    both;
+}
+
+@keyframes railMove {
+  from {
+    transform: translateX(
+      calc(
+        37.5vw
+        - var(--expanded-width)
+        - var(--expanded-gap)
+      )
+    );
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+
+/* ==================================
+   Blue Rail Motion Trails
+================================== */
+
+.category-page .blue-rail::before,
+.category-page .blue-rail::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background: var(--blue);
+
+  opacity: 0;
+  pointer-events: none;
+}
+
+
+/* 첫 번째 잔상 */
+
+.layout-enter .category-page .blue-rail::before {
+  animation: railTrail1 850ms ease-out both;
+}
+
+@keyframes railTrail1 {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+
+  25% {
+    opacity: 0.3;
+    transform: translateX(-3vw);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+}
+
+
+/* 두 번째 잔상 */
+
+.layout-enter .category-page .blue-rail::after {
+  animation: railTrail2 950ms ease-out both;
+}
+
+@keyframes railTrail2 {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+
+  35% {
+    opacity: 0.15;
+    transform: translateX(-6vw);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+}
+
+
+/* ==================================
+   Logo Appearance
+================================== */
+
+.layout-enter .category-page .intro {
+  animation: logoAppear 700ms ease-out both;
+}
+
+@keyframes logoAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ==================================
+   Reduced Motion
+================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .layout-enter .category-page .content,
+  .layout-enter .category-page .blue-rail,
+  .layout-enter .category-page .blue-rail::before,
+  .layout-enter .category-page .blue-rail::after,
+  .layout-enter .category-page .intro {
+    animation: none;
+  }
+
+}
+/* ==================================
+   Return to Index Animation
+================================== */
+
+/* Index로 돌아올 때 콘텐츠 영역 축소 */
+
+.layout-return .index-page .content {
+  animation:
+    contentShrink
+    var(--layout-duration)
+    var(--layout-ease)
+    both;
+}
+
+@keyframes contentShrink {
+  from {
+    width: var(--expanded-width);
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+
+/* ==================================
+   Blue Rail — Reverse Movement
+================================== */
+
+.layout-return .index-page .blue-rail {
+  animation:
+    railReturn
+    var(--layout-duration)
+    var(--layout-ease)
+    both;
+}
+
+@keyframes railReturn {
+  from {
+    transform: translateX(
+      calc(
+        var(--expanded-width)
+        + var(--expanded-gap)
+        - 37.5vw
+      )
+    );
+
+    width: var(--rail-width);
+  }
+
+  to {
+    transform: translateX(0);
+    width: 6.1vw;
+  }
+}
+
+
+/* ==================================
+   Blue Rail — Reverse Motion Trails
+================================== */
+
+.layout-return .index-page .blue-rail::before,
+.layout-return .index-page .blue-rail::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background: var(--blue);
+
+  opacity: 0;
+  pointer-events: none;
+}
+
+
+/* 첫 번째 잔상 */
+
+.layout-return .index-page .blue-rail::before {
+  animation: railReturnTrail1 850ms ease-out both;
+}
+
+@keyframes railReturnTrail1 {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+
+  25% {
+    opacity: 0.3;
+    transform: translateX(3vw);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+}
+
+
+/* 두 번째 잔상 */
+
+.layout-return .index-page .blue-rail::after {
+  animation: railReturnTrail2 950ms ease-out both;
+}
+
+@keyframes railReturnTrail2 {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+
+  35% {
+    opacity: 0.15;
+    transform: translateX(6vw);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+}
+
+
+/* ==================================
+   Heavenlynagi — Return Movement
+================================== */
+
+.layout-return .index-page .home-page h1 {
+  position: relative;
+  z-index: 100;
+
+  animation:
+    logoReturn
+    var(--layout-duration)
+    var(--layout-ease)
+    both;
+}
+
+@keyframes logoReturn {
+  from {
+    transform: translate(
+      calc(var(--logo-left) - 33.333333vw),
+      calc(
+        100vh
+        - var(--logo-bottom)
+        - 158px
+        - 2.53vw
+      )
+    );
+
+    font-size: clamp(16px, 2.3vw, 44px);
+  }
+
+  to {
+    transform: translate(0, 0);
+
+    font-size: clamp(32px, 2.55vw, 50px);
+  }
+}
+
+
+/* Copyright */
+
+.layout-return .index-page .copyright {
+  position: relative;
+  z-index: 3;
+}
+
+
+/* ==================================
+   Reduced Motion
+================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .layout-return .index-page .content,
+  .layout-return .index-page .blue-rail,
+  .layout-return .index-page .blue-rail::before,
+  .layout-return .index-page .blue-rail::after,
+  .layout-return .index-page .home-page h1 {
+    animation: none;
+  }
+
+}
+/* Text Selection Color */
+
+::selection {
+  background-color: var(--blue);
+  color: #ffffff;
+}
+
+::-moz-selection {
+  background-color: var(--blue);
+  color: #ffffff;
 }

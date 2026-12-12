@@ -99,3 +99,97 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 });
+
+/* ==================================
+   Page Layout Transition
+================================== */
+
+(() => {
+
+  let previousLayout = null;
+
+  try {
+
+    previousLayout =
+      sessionStorage.getItem("previousLayout");
+
+    sessionStorage.removeItem("previousLayout");
+
+  } catch (error) {}
+
+
+  // Index → Category
+
+  if (previousLayout !== "category") {
+
+    document.documentElement.classList.add(
+      "layout-enter"
+    );
+
+  }
+
+
+  // Category → Index
+
+  if (previousLayout === "category") {
+
+    document.documentElement.classList.add(
+      "layout-return"
+    );
+
+  }
+
+
+  // 현재 페이지 레이아웃 기록
+
+  document.addEventListener("click", (event) => {
+
+    const link = event.target.closest("a[href]");
+
+    if (!link) return;
+
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      link.target === "_blank" ||
+      link.hasAttribute("download")
+    ) return;
+
+
+    // 외부 링크 제외
+
+    const isInternal =
+      link.origin === window.location.origin;
+
+    if (!isInternal) return;
+
+
+    // 현재 페이지 링크 제외
+
+    if (link.href === window.location.href) return;
+
+
+    // 현재 페이지 종류 확인
+
+    const layout =
+      document.body.classList.contains("category-page")
+        ? "category"
+        : "index";
+
+
+    try {
+
+      sessionStorage.setItem(
+        "previousLayout",
+        layout
+      );
+
+    } catch (error) {}
+
+  }, true);
+
+})();
