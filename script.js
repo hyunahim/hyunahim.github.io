@@ -9,6 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const current = nav.querySelector('[aria-current="page"]');
 
   const duration = 400;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   let navigating = false;
 
@@ -28,7 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
       linkRect.top - navRect.top +
       (linkRect.height - indicator.offsetHeight) / 2;
 
-    indicator.style.transition = animate
+    indicator.style.transition = animate && !reducedMotion.matches
       ? `transform ${duration}ms ease-in-out, opacity 200ms ease`
       : "none";
 
@@ -82,10 +83,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
       setTimeout(() => {
         window.location.href = destination;
-      }, duration);
+      }, reducedMotion.matches ? 0 : duration);
 
     });
 
+  });
+
+  // 뒤로 가기 캐시에서 복원될 때 현재 메뉴 상태 초기화
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) {
+      navigating = false;
+      if (current) moveIndicator(current, false);
+      else indicator.style.opacity = "0";
+    }
   });
 
   // 반응형 화면 크기 대응

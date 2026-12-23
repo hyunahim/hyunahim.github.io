@@ -1,6 +1,6 @@
 /* Heavenlynagi portfolio — document-height layout */
 :root {
-  --blue: #1000ff;
+  --blue: #0201FB;
   --text: #a5a5a5;
   --font: Arial, Helvetica, sans-serif;
   --body-size: clamp(8pt, 0.833333vw, 12pt);
@@ -815,4 +815,251 @@ h1 {
 ::-moz-selection {
   background-color: var(--blue);
   color: #ffffff;
+}
+
+/* ===== Responsive layout — desktop remains unchanged ===== */
+.index-page .content {
+  display: flex;
+  flex-direction: column;
+}
+
+.index-page .home-page { order: 1; }
+.index-page .bio { order: 2; }
+.index-page .hero { order: 3; }
+.index-page .contact { order: 4; }
+
+/* ===== Mobile — based on the 780 × 1688 px reference ===== */
+@media screen and (max-width: 768px) {
+  :root {
+    --mobile-rail: 24.1%;
+    --mobile-right: 3.1%;
+    --mobile-main: calc(100% - var(--mobile-rail) - var(--mobile-right));
+    --mobile-padding-left: 10vw;
+    --mobile-padding-right: 10.6vw;
+    --mobile-body-size: clamp(10px, 2.56vw, 16px);
+    --mobile-nav-size: clamp(9px, 2.5vw, 16px);
+    --mobile-gray-height: 21.7vw;
+  }
+
+  .index-page .page,
+  .category-page .page {
+    grid-template-columns: minmax(0, var(--mobile-main))
+                           minmax(0, var(--mobile-rail))
+                           var(--mobile-right);
+    grid-template-rows: 1fr auto;
+    gap: 0;
+    justify-content: start;
+    align-items: stretch;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: clip;
+  }
+
+  .index-page .content,
+  .category-page .content {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 4.5vw var(--mobile-padding-right) 10vw var(--mobile-padding-left);
+    font-size: var(--mobile-body-size);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  /* The home title / image / bio / contact stack. */
+  .index-page .home-page { width: 100%; }
+  .index-page .home-page h1 {
+    margin: 0 3vw 3vw 0;
+    font-size: 8.2vw;
+    letter-spacing: -0.2vw;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  .index-page .hero {
+    order: 2;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.79 / 1;
+    margin: 0 0 7.5vw;
+  }
+  .index-page .bio { order: 3; margin: 0 0 11vw; }
+  .index-page .contact { order: 4; }
+  .index-page .section-label,
+  .index-page .contact .section-label { margin: 0 0 4vw; }
+  .index-page .bio-copy,
+  .index-page .contact .email { margin: 0; }
+
+  /* The navigation and full-height rail share grid column 2. */
+  .index-page .category,
+  .category-page .category {
+    grid-column: 2;
+    grid-row: 1;
+    position: relative;
+    justify-self: stretch;
+    align-self: start;
+    width: 100%;
+    height: fit-content;
+    margin: 0;
+    padding: 0;
+    transform: none;
+    font-size: var(--mobile-nav-size);
+    line-height: 1.3;
+    z-index: 5;
+  }
+
+  .category__title {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: var(--mobile-gray-height);
+    margin: 0;
+    padding: 0 0 1.2vw;
+    color: var(--blue);
+  }
+  .category__title a {
+    color: var(--blue);
+    padding: 3px;
+  }
+
+  .category__links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: relative;
+    width: 100%;
+    margin: 0;
+    padding: 2.7vw 1vw 0 4.8vw;
+    gap: 1.8vw;
+  }
+  .category__links a:nth-of-type(n) {
+    margin-left: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    color: #c9c9c9;
+    line-height: 1.45;
+    pointer-events: auto;
+  }
+  .category__links a:nth-of-type(n):hover,
+  .category__links a:nth-of-type(n)[aria-current="page"] {
+    color: #ffffff;
+  }
+  .category-indicator {
+    background-color: #c9c9c9;
+    width: .75em;
+    height: .75em;
+  }
+
+  /* Subpages use wider artwork and keep their fixed home logo. */
+  .category-page .content {
+    padding: 5vw 5vw 18vw;
+  }
+  /* Mobile-only home logo: transparent and fixed to bottom-right. */
+  .category-page .intro {
+    position: fixed;
+    top: auto;
+    right: 5vw;
+    left: auto;
+    bottom: calc(3vw + env(safe-area-inset-bottom, 0px));
+    width: fit-content;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    z-index: 100;
+  }
+
+  /* A transparent PNG logo, if used in the header. */
+  .category-page .intro img {
+    display: block;
+    max-width: 35vw;
+    height: auto;
+    background: transparent;
+  }
+  .category-page .intro h1 {
+    margin: 0;
+    font-size: 5vw;
+    letter-spacing: -.1vw;
+    line-height: 1.1;
+  }
+  .category-page .gallery,
+  .category-page .video,
+  .category-page .youtube {
+    width: 100%;
+    height: auto;
+    margin: 0 0 5vw;
+    gap: 3vw;
+  }
+  .category-page .gallery img,
+  .category-page .video video {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+  .category-page .youtube iframe {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .category-page .gallery .bio-copy,
+  .category-page .video .bio-copy { margin: 0 0 5vw; }
+
+  /* Rail background remains document-height, copyright moves left. */
+  .index-page .blue-rail,
+  .category-page .blue-rail {
+    display: contents;
+  }
+  .index-page .page::before,
+  .category-page .page::before {
+    content: "";
+    grid-column: 2;
+    grid-row: 1 / 3;
+    background: linear-gradient(
+      to bottom,
+      #c9c9c9 0 var(--mobile-gray-height),
+      var(--blue) var(--mobile-gray-height) 100%
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+  .index-page .copyright,
+  .category-page .copyright {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: end;
+    position: relative;
+    width: 100%;
+    min-height: 0;
+    padding: 0 3vw 3.5vw var(--mobile-padding-left);
+    background: transparent;
+    color: #111;
+    font-size: clamp(7px, 1.8vw, 12px);
+    line-height: 1.4;
+    z-index: 2;
+  }
+  .category-page .copyright { padding-bottom: 15vw; }
+
+  /* Desktop expansion/retraction would break the mobile grid. */
+  .layout-enter .category-page .content,
+  .layout-enter .category-page .blue-rail,
+  .layout-enter .category-page .blue-rail::before,
+  .layout-enter .category-page .blue-rail::after,
+  .layout-enter .category-page .intro,
+  .layout-return .index-page .content,
+  .layout-return .index-page .blue-rail,
+  .layout-return .index-page .blue-rail::before,
+  .layout-return .index-page .blue-rail::after,
+  .layout-return .index-page .home-page h1 {
+    animation: none;
+    transform: none;
+  }
+  .category-page .blue-rail::before,
+  .category-page .blue-rail::after,
+  .index-page .blue-rail::before,
+  .index-page .blue-rail::after { display: none; }
 }
